@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>抽签结果 - 今日幸运抽签</title>
+    <meta name="description" content="你的幸运签已送达：签号、签文与祝福语，一键分享给朋友。" />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body class="result-body">
+    <div class="bg-orbs" aria-hidden="true">
+      <span class="orb orb-a"></span>
+      <span class="orb orb-b"></span>
+      <span class="orb orb-c"></span>
+      <span class="orb orb-d"></span>
+    </div>
+
+    <header class="topbar">
+      <a class="ghost-link" href="./index.html">← 回到首页</a>
+      <div class="brand brand--compact">
+        <div class="brand-mark" aria-hidden="true">🎴</div>
+        <div class="brand-text">
+          <div class="brand-title">抽签结果</div>
+          <div class="brand-sub">好运已揭晓</div>
+        </div>
+      </div>
+      <button class="ghost-link ghost-link--button" id="againBtn" type="button">再抽一次</button>
+    </header>
+
+    <main class="container container--result">
+      <section class="result-card" aria-label="抽签结果">
+        <div class="result-head">
+          <div class="badge" id="badge">上上签</div>
+          <div class="sparkline" aria-hidden="true">
+            <span class="spark">✨</span><span class="spark">⭐</span><span class="spark">💫</span>
+          </div>
+        </div>
+
+        <h1 class="result-title" id="quote">风起云开，万事顺意</h1>
+        <p class="result-bless" id="bless">愿你好运常伴</p>
+
+        <div class="emoji-row" id="emojiRow" aria-label="表情互动区">
+          <button class="emoji-btn" type="button" data-emoji="😄" aria-label="发送笑脸">😄</button>
+          <button class="emoji-btn" type="button" data-emoji="🌟" aria-label="发送星星">🌟</button>
+          <button class="emoji-btn" type="button" data-emoji="🍀" aria-label="发送幸运草">🍀</button>
+          <button class="emoji-btn" type="button" data-emoji="🧧" aria-label="发送好运红包">🧧</button>
+          <button class="emoji-btn" type="button" data-emoji="🎉" aria-label="发送庆祝">🎉</button>
+        </div>
+
+        <div class="gif-box" aria-label="GIF动图展示">
+          <img
+            id="gif"
+            src="https://media.giphy.com/media/3o7abKhOpu0NwenH3O/giphy.gif"
+            alt="好运庆祝动图"
+            loading="lazy"
+            referrerpolicy="no-referrer"
+          />
+          <div class="gif-caption">抽到幸运签：快乐加倍！</div>
+        </div>
+
+        <div class="actions">
+          <button id="shareBtn" class="primary-btn" type="button">分享我的幸运签</button>
+          <a id="weiboBtn" class="secondary-btn" href="#" rel="noopener noreferrer">分享到微博</a>
+          <button id="wechatBtn" class="secondary-btn" type="button">分享到微信</button>
+          <button id="copyBtn" class="secondary-btn" type="button">复制文案</button>
+        </div>
+
+        <div class="mini-note" id="miniNote" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <div class="modal" id="wechatModal" aria-hidden="true" role="dialog" aria-modal="true">
+      <div class="modal-backdrop" data-close="true"></div>
+      <div class="modal-panel" role="document">
+        <div class="modal-title">微信分享</div>
+        <div class="modal-desc">
+          微信里无法直接“跳转式分享”，我帮你生成了一个二维码：用微信扫一扫即可打开你的结果页。
+        </div>
+        <div class="qr-wrap">
+          <div id="qrcode" aria-label="二维码"></div>
+        </div>
+        <div class="modal-actions">
+          <button class="secondary-btn" id="copyLinkBtn" type="button">复制链接</button>
+          <button class="primary-btn" id="closeModalBtn" type="button">知道了</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+    <script src="./result.js"></script>
+  </body>
+</html>
